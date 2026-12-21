@@ -1,6 +1,6 @@
 # Joe Ray Sites
 
-A single-page, scroll-driven portfolio of the public work in [joe-ray-sites](https://github.com/joe-ray-sites). Seventeen pieces hang on one tow rope, in the order they were started. Each has the same three stops: what it is, why it needed to exist (the piece comes apart), and what was built (it goes back together).
+A single-page, scroll-driven portfolio of the public work in joe-ray-sites. Seventeen pieces hang on one tow rope, in the order they were started. Each has the same three stops: what it is, why it needed to exist (the piece comes apart), and what was built (it goes back together).
 
 Static files, no build step. It uses ES modules, so serve it rather than opening the file:
 
