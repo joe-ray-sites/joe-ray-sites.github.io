@@ -1,10 +1,11 @@
 // main.js: one rope, eighteen moorings. The scroll position tows the camera from piece to piece.
 import * as THREE from 'three';
 import { TOW, Stage, mat, mesh, cyl, ring, rbox, group, at, image, rope, curve, clamp, mix, ease, span, SERIF, SANS, MONO } from './kit.js';
+import { letters } from './letters.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-const secs = $$('[data-scene]').map((el) => ({ el, id: el.dataset.scene, mood: el.dataset.mood, shot: el.dataset.shot, why: $('.stop-why .card', el), built: $('.stop-built .card', el) }));
+const secs = $$('[data-scene]').map((el) => ({ el, id: el.dataset.scene, mood: el.dataset.mood, shot: el.dataset.shot, why: $('.stop-why .card', el), built: $('.stop-built .card', el), plate: $('.stop-plate .plate', el), name: $('.stop-plate h2', el)?.textContent }));
 const N = secs.length;
 
 // ── Light through the day: seventeen pieces, morning to night to morning ──
@@ -109,7 +110,20 @@ async function start() {
     s.st = st; s.node = new THREE.Group(); s.node.add(st.root); if (!s.act.bare) s.node.add(base(s.act.top));
     s.node.position.copy(s.p);
     s.node.traverse((o) => { if (o.isMesh && !o.material.transparent) { o.castShadow = !o.userData.flat; o.receiveShadow = true; } });
+    st.pose(1, 0); const bb = new THREE.Box3().setFromObject(st.root); s.high = clamp(bb.max.y, 2.6, 4.4);
     scene.add(s.node); wake();
+    if (s.name) { s.abc = await letters(s.name, i); s.in = 0; title(s); scene.add(s.abc.root); wake(); }
+  }
+  // Stand the name behind the piece, facing where the camera stops, in the space the title card and header leave free.
+  function title(s) {
+    if (!s.abc) return;
+    const hv = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), d = D * (s.act.dist ?? 1), el = s.act.el ?? 0.2, look = s.act.look ?? 1.75, az = -0.5 * (s.i % 2 ? 1 : -1) * (s.act.az ?? 1), B = s.abc.BACK;
+    const deep = d + B * Math.cos(el) - 2.5 * Math.sin(el), head = $('header').offsetHeight, mid = tall ? 0.5 : 0.675, left = tall ? 0 : (s.plate.getBoundingClientRect().right + 14) / W;
+    const half = Math.min(mid - left, 1 - mid) * (tall ? 0.89 : 0.95) * 2 * hv * cam.aspect * deep;
+    const topT = hv * (1 - (2 * (head + H * 0.022)) / H - (tall ? 2 * 0.135 : 0)), pieceT = ((s.high - look) * Math.cos(el)) / (d - (s.high - look) * Math.sin(el));
+    const yAt = (tan) => (tan * deep - B * Math.sin(el)) / Math.cos(el), base = yAt(pieceT);
+    s.abc.lay({ half, room: Math.max(0.6, yAt(topT) - base), base });
+    s.abc.root.position.set(s.p.x - Math.sin(az) * B, s.p.y + look, s.p.z - Math.cos(az) * B); s.abc.root.rotation.y = az - Math.sign(az) * 0.1;
   }
   function lay(i) { const r = runs[i]; if (r && !r.m) { r.m = rope(curve(r.pts), { step: 0.12 }); r.m.castShadow = r.m.receiveShadow = true; scene.add(r.m); } }
   const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 700 }) : (f) => setTimeout(f, 60);
@@ -122,7 +136,7 @@ async function start() {
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, tall ? 2 : 1.75)); renderer.setSize(W, H, false);
     cam.aspect = W / H; const hv = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     D = tall ? Math.max(4.0 / (hv * cam.aspect), 3.1 / (hv * 0.5)) : Math.max(4.4 / (hv * 0.9), 4.2 / (hv * cam.aspect * 0.6));
-    measure(); wake();
+    measure(); secs.forEach(title); wake();
   }
   function measure() {
     const y = scrollY, mid = (el) => { if (!el) return 0; const r = el.getBoundingClientRect(); return r.top + y + r.height / 2; };
@@ -194,10 +208,15 @@ async function start() {
     if (!spin.on) { spin.r += spin.v; spin.v *= 0.94; if (Math.abs(spin.v) < 0.002) spin.r += (Math.round(spin.r / 6.2832) * 6.2832 - spin.r) * 0.03; }
     poke = Math.max(0, poke - dt * 0.55);
     for (const s of secs) {
-      if (!s.node) continue; s.node.visible = Math.abs(s.i - (i + u)) < 1.6; if (!s.node.visible) continue;
+      if (!s.node) continue; s.node.visible = Math.abs(s.i - (i + u)) < 1.6; if (!s.node.visible) { if (s.abc) s.abc.root.visible = false; continue; }
       const a = whole(s, c), here = s.i === focus;
       s.st.pose(a, t); s.act.tick?.(t + s.i * 3, a, here ? poke : 0, s.az ?? 0);
       s.st.root.rotation.y = here ? spin.r : 0;
+      if (s.abc) {                             // scroll sets where the letters are headed; they never get there faster than the eye can follow
+        const goal = span(c, s.top - H * 0.12, s.top + H * 0.42), out = span(c, s.top + H * 0.56, s.wy - H * 0.36);
+        s.in = calm ? (goal > 0.5 ? 1 : 0) : s.in + clamp(goal - s.in, -dt * 1.5, dt * 0.95);
+        s.abc.pose(s.in, calm ? (out > 0.3 ? 1 : 0) : out, t, calm);
+      }
       s.node.position.y = s.p.y + (here && poke > 0 && !calm ? Math.sin((1 - poke) * 18) * 0.1 * poke : 0);
     }
     runs.forEach((r, n) => { if (r.m) r.m.visible = Math.abs(n - (i + u)) < 2.4; });
@@ -211,7 +230,7 @@ async function start() {
   let wide = innerWidth, high = innerHeight;
   addEventListener('resize', () => { if (innerWidth !== wide || Math.abs(innerHeight - high) > 120) { wide = innerWidth; high = innerHeight; size(); } });
   new ResizeObserver(() => { measure(); wake(); }).observe($('main'));
-  document.addEventListener('jump', () => { c = scrollY + H / 2; near(where(c).i); });
+  document.addEventListener('jump', () => { c = scrollY + H / 2; for (const s of secs) s.in = 0; near(where(c).i); wake(); });
   size(); near(where(c).i); wake();
   window.__world = { secs, where, whole, get c() { return c; }, info: renderer.info };
 }

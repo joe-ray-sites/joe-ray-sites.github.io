@@ -16,6 +16,7 @@ The palette, type and plates come from **The Tow Rope**, the Session 5 theme in 
 | `css/site.css` | Phone layout first, wide screens at the end. |
 | `js/main.js` | Rope, camera, light, scroll mapping, header and index. |
 | `js/kit.js` | Shared shapes, materials, rope geometry, and `Stage`, which takes pieces apart. |
+| `js/letters.js` | The name of each piece as 3D block letters behind the art, read from its `<h2>`. Outlines are in `assets/letters.json`, taken from Source Serif 4 Bold. |
 | `js/works/*.js` | One file per sculpture. |
 | `assets/shots/` | First screens of each app, as a visitor sees them. Player names on the MapTap page are replaced. |
 | `vendor/`, `fonts/` | Three.js 0.188 and the Source fonts, served from here so the page calls no other host. |
