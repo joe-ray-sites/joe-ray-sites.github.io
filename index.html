@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joe Ray Sites</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Seventeen apps, games and field guides by Joe Ray, strung on one rope in the order they were made.">
+<meta name="theme-color" content="#25383E">
+<meta property="og:title" content="Joe Ray Sites">
+<meta property="og:description" content="Seventeen apps, games and field guides by Joe Ray, strung on one rope in the order they were made.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joe-ray-sites.github.io/">
+<meta property="og:image" content="https://joe-ray-sites.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="preload" href="./fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="./vendor/three.module.min.js">
+<script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 44A28 22 0 0 1 78 44Z"/><path d="M22 44L50 76M78 44L50 76M50 44V76"/></g><circle cx="50" cy="81" r="4.5" fill="currentColor"/></svg></div>
+
+<header class="bar">
+  <a class="brand" href="#top"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 44A28 22 0 0 1 78 44Z"/><path d="M22 44L50 76M78 44L50 76M50 44V76"/></g><circle cx="50" cy="81" r="4.5" fill="currentColor"/></svg><span>Joe Ray <b>Sites</b></span></a>
+  <button type="button" id="open-index" class="bar-btn" aria-haspopup="dialog">All 17 works</button>
+  <div id="progress" aria-hidden="true"><i></i></div>
+</header>
+
+<dialog id="index" aria-labelledby="index-title">
+  <div class="index-head"><h2 id="index-title">All 17 works</h2><button type="button" class="bar-btn" data-close>Close</button></div>
+  <ol><li><a href="#greece-2026"><span>Greece 2026</span><small>Travel companion for one trip</small></a></li><li><a href="#bellas-budget"><span>Bella’s Budget</span><small>Budget tracker</small></a></li><li><a href="#stick-bash"><span>Stick Bash!</span><small>First-person browser game</small></a></li><li><a href="#fellowship-fayetteville-sermon-series"><span>Fellowship Fayetteville</span><small>Church study companion</small></a></li><li><a href="#elle-ct"><span>ElleCT</span><small>ACT practice app</small></a></li><li><a href="#shiloh-football-class-of-2035"><span>Shiloh Saints Football</span><small>Team hub</small></a></li><li><a href="#tap-in-map-game"><span>Tap-In USA</span><small>Daily geography game</small></a></li><li><a href="#verse-drop"><span>Verse Drop</span><small>Daily memory game</small></a></li><li><a href="#verse-tap"><span>VerseTap</span><small>Daily Bible game</small></a></li><li><a href="#cat-royale"><span>Cat Royale</span><small>Real-time battle game</small></a></li><li><a href="#shiloh-basketball-class-of-2035"><span>Shiloh Saints Basketball</span><small>Team hub and practice planner</small></a></li><li><a href="#hp-book-club"><span>HP Book Club</span><small>Reading companion</small></a></li><li><a href="#manhood-journey-working-title"><span>Manhood Journey</span><small>Guide for fathers and sons</small></a></li><li><a href="#wc27"><span>WorkCrew 2027</span><small>Crew companion</small></a></li><li><a href="#ultimate-todo-list"><span>Ultimate To-Do List</span><small>Work organizer</small></a></li><li><a href="#gospel-harmony"><span>Gospel Harmony</span><small>Interactive harmony</small></a></li><li><a href="#map-tap-stats"><span>Tap That Map World Cup</span><small>Season stats page</small></a></li></ol>
+</dialog>
+
+<main>
+    <section class="hero" id="top" data-scene="parasail" data-mood="morning">
+      <div class="hero-text">
+        <h1 tabindex="-1">Joe Ray Sites</h1>
+        <p class="lead">View my portfolio of work, as I learn to use <span>AI-assisted</span> coding tools to improve my daily life...or just to have fun.</p>
+        <p class="links"><a class="btn btn-metal" href="#greece-2026">Follow the rope</a></p>
+      </div>
+    </section>
+
+    <section class="work" id="greece-2026" data-scene="greece" data-mood="morning" data-shot="./assets/shots/greece-2026.webp" aria-labelledby="t-greece">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">1 of 17</p>
+        <h2 id="t-greece" tabindex="-1">Greece 2026</h2>
+        <p class="line">An installable field guide to eleven days and eight stops in the Aegean.</p>
+        <dl><div><dt>Kind</dt><dd>Travel companion for one trip</dd></div><div><dt>Started</dt><dd>May 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>The trip was scattered. Cruise paperwork, port times, shore excursions, PDF maps and audio-tour transcripts all lived in different files, and none of them opened well on a phone in a crowded harbor.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>One app for all eight stops: a day-by-day itinerary, site guides, maps and field notes.</li><li>A devotion for each place, following Paul from Athens to Philippi.</li><li>A listening library, a shared photo gallery, and a cache that keeps the app itself opening offline.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">The maps, historic artwork and tour material come from their own publishers. Photo sharing runs on Firebase.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/greece-2026/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/greece-2026">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="bellas-budget" data-scene="bella" data-mood="morning" data-shot="./assets/shots/bellas-budget.webp" aria-labelledby="t-bella">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">2 of 17</p>
+        <h2 id="t-bella" tabindex="-1">Bella’s Budget</h2>
+        <p class="line">Ten buckets, a weekly number, and one button to log what you just spent.</p>
+        <dl><div><dt>Kind</dt><dd>Budget tracker</dd></div><div><dt>Started</dt><dd>May 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>Spending gets decided at the register, but budgets usually live in a spreadsheet at home. She needed to log a purchase in seconds and see, right then, how close the week was to its limit.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>Editable buckets with monthly limits, each paced by the week.</li><li>A home screen that leads with what’s left, not what’s gone.</li><li>Trends over the week and month, plus a spend challenge to keep it going.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">The interface is built with React. The first mockups were made in Claude Design from my brief.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/bellas-budget/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/bellas-budget">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="stick-bash" data-scene="stick" data-mood="noon" data-shot="./assets/shots/stick-bash.webp" aria-labelledby="t-stick">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">3 of 17</p>
+        <h2 id="t-stick" tabindex="-1">Stick Bash!</h2>
+        <p class="line">Bonk blocky characters, unlock better sticks, survive the dinosaurs.</p>
+        <dl><div><dt>Kind</dt><dd>First-person browser game</dd></div><div><dt>Started</dt><dd>June 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>The idea was a Roblox-style brawler that starts from a link. No download, no account, and it had to play as well with two thumbs as it does with a mouse.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>A first-person arena with swinging, throwing, combos and enemies that fight each other.</li><li>Fifty-eight stick skins, a shop, and five dinosaur bosses with attacks you can learn to read.</li><li>Co-op with friends through an invite link, with no game server behind it.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">Three.js draws the world, GSAP drives the swings, and Trystero connects the players.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/stick-bash/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/stick-bash">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="fellowship-fayetteville-sermon-series" data-scene="moses" data-mood="noon" data-shot="./assets/shots/fellowship-fayetteville-sermon-series.webp" aria-labelledby="t-moses">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">4 of 17</p>
+        <h2 id="t-moses" tabindex="-1">Fellowship Fayetteville</h2>
+        <p class="line">The week’s passage, questions, readings and sermon audio in one place.</p>
+        <dl><div><dt>Kind</dt><dd>Church study companion</dd></div><div><dt>Started</dt><dd>July 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>The church’s study lived in a printed journal, the teaching lived in a podcast, and each person’s notes lived wherever they wrote them. When a series ended, all of it went back on the shelf.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>A weekly rhythm of study, devotion and listening that stays in step with the calendar.</li><li>Notes that save themselves, with highlighting down to the word.</li><li>A shelf of past series, each keeping its own look, notes and progress.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">The study material and teaching belong to Fellowship Fayetteville. Scripture is quoted from the ESV. I adapted the app from Greece 2026.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/fellowship-fayetteville-sermon-series/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/fellowship-fayetteville-sermon-series">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="elle-ct" data-scene="ellect" data-mood="noon" data-shot="./assets/shots/elle-ct.webp" aria-labelledby="t-ellect">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">5 of 17</p>
+        <h2 id="t-ellect" tabindex="-1">ElleCT</h2>
+        <p class="line">Old practice tests, broken into five-minute drills that explain every miss.</p>
+        <dl><div><dt>Kind</dt><dd>ACT practice app</dd></div><div><dt>Started</dt><dd>August 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>A full practice test takes about three hours and hands back a score. It doesn’t say why a question was missed, and nobody has three spare hours on a school night.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>An importer that turns old test PDFs into single questions with answer keys attached.</li><li>Drills that bring missed questions back on a spaced schedule.</li><li>A tracker that turns the gap to a goal score into questions per section.</li><li>Everything stays in the browser. Nothing is uploaded.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">The ACT and its tests belong to ACT, so none ship with the app. The 32 starter questions were written for ElleCT.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/elle-ct/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/elle-ct">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="shiloh-football-class-of-2035" data-scene="football" data-mood="gold" data-shot="./assets/shots/shiloh-football-class-of-2035.webp" aria-labelledby="t-football">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">6 of 17</p>
+        <h2 id="t-football" tabindex="-1">Shiloh Saints Football</h2>
+        <p class="line">Schedule, roster, box scores and play-by-play for a fourth-grade team.</p>
+        <dl><div><dt>Kind</dt><dd>Team hub</dd></div><div><dt>Started</dt><dd>August 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>I keep the stats from game film, and they were stuck in my notes. Parents had no single place to find Saturday’s kickoff, let alone the box score afterward.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>A hub where one game entry updates the box score, team stats and career totals.</li><li>Play-by-play, season leaders and past seasons.</li><li>A check on every load that flags touchdown totals that don’t match the player lines.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">The coaches run the team and the players earn the numbers. I keep the book and built the site.</p>
+        <p class="note">This one is for the team’s families, so it isn’t linked here.</p>
+      </div></div>
+    </section>
+    <section class="work" id="tap-in-map-game" data-scene="tapin" data-mood="gold" data-shot="./assets/shots/tap-in-map-game.webp" aria-labelledby="t-tapin">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">7 of 17</p>
+        <h2 id="t-tapin" tabindex="-1">Tap-In USA</h2>
+        <p class="line">Spin the globe, tap the place, card the lowest score.</p>
+        <dl><div><dt>Kind</dt><dd>Daily geography game</dd></div><div><dt>Started</dt><dd>August 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>Map games tend to reward the same worldwide trivia. I wanted an American course with stakes that build, where one good guess late in the round could still save the card.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>A 3D globe with golf scoring, from a hole-in-one inside 10 miles to a lost ball.</li><li>Five holes a day, the same for everyone, drawn from 360 places with a short history of each.</li><li>A handicap, so the net score can do the talking.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">Satellite imagery is from Esri, Maxar, Earthstar Geographics and NASA. Three.js and GSAP do the drawing and motion.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/tap-in-map-game/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/tap-in-map-game">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="verse-drop" data-scene="versedrop" data-mood="dusk" data-shot="./assets/shots/verse-drop.webp" aria-labelledby="t-versedrop">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">8 of 17</p>
+        <h2 id="t-versedrop" tabindex="-1">Verse Drop</h2>
+        <p class="line">Five verses a day, three missing words in each.</p>
+        <dl><div><dt>Kind</dt><dd>Daily memory game</dd></div><div><dt>Started</dt><dd>September 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>Memorizing a verse is easy to start and easy to drop by Thursday. It needed a reason to come back tomorrow, and a way to get harder without feeling like homework.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>Drag-and-drop rounds that add decoys as the verses get less familiar.</li><li>A pool of 450 verses in five tiers, ordered by how well known they are.</li><li>A daily shuffle that waits at least 85 days before repeating a verse.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">The verse text comes from the ESV, NKJV and NLT. Popularity ranks are from topverses.com. The game loop grew out of Tap-In USA.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/verse-drop/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/verse-drop">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="verse-tap" data-scene="versetap" data-mood="dusk" data-shot="./assets/shots/verse-tap.webp" aria-labelledby="t-versetap">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">9 of 17</p>
+        <h2 id="t-versetap" tabindex="-1">VerseTap</h2>
+        <p class="line">Read the verse, then tap the book it came from.</p>
+        <dl><div><dt>Kind</dt><dd>Daily Bible game</dd></div><div><dt>Started</dt><dd>September 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>Verse Drop taught the words but not where they live. Plenty of people can finish a verse and still not know which book to open.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>A strip of consecutive books that grows from 10 to 20 as the day goes on.</li><li>Scoring by distance, so one book off still earns about 750 points.</li><li>A heat map after each tap that shows how close you were.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">Scripture is from the NIV, kept under the publisher’s 500-verse limit. The framework came from Verse Drop.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/verse-tap/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/verse-tap">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="cat-royale" data-scene="cats" data-mood="night" data-shot="./assets/shots/cat-royale.webp" aria-labelledby="t-cats">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">10 of 17</p>
+        <h2 id="t-cats" tabindex="-1">Cat Royale</h2>
+        <p class="line">Two lanes, eight cards, and a march from the backyard to the Moon.</p>
+        <dl><div><dt>Kind</dt><dd>Real-time battle game</dd></div><div><dt>Started</dt><dd>September 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>It was made for one player who loves two games, The Battle Cats and Clash Royale, and shouldn’t have to pick. It also had to be free of accounts, app stores and real-money purchases.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>A battle engine with lanes, towers, card cycling and overtime.</li><li>Eight worlds of five stages, with cats that level up and evolve.</li><li>Computer opponents at five skill levels, tuned by running simulated matches.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">The mechanics take their cue from The Battle Cats and Clash Royale. The drawing code, sounds and levels are the project’s own.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/cat-royale/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/cat-royale">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="shiloh-basketball-class-of-2035" data-scene="basketball" data-mood="night" data-shot="./assets/shots/shiloh-basketball-class-of-2035.webp" aria-labelledby="t-basketball">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">11 of 17</p>
+        <h2 id="t-basketball" tabindex="-1">Shiloh Saints Basketball</h2>
+        <p class="line">The football hub’s sister site, with a coach’s whiteboard built in.</p>
+        <dl><div><dt>Kind</dt><dd>Team hub and practice planner</dd></div><div><dt>Started</dt><dd>September 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>The football hub worked, so basketball needed one too. The bigger gap was practice: drills, plays and plans were spread across videos and paper, and every coach had a different version.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>Season practice plans tied to the calendar, and a builder for coaches to make their own.</li><li>A drill library and animated plays, taught one layer at a time.</li><li>Box scores and season stats from the same single-entry approach as football.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">Drill videos come from Breakthrough Basketball, Jr. NBA and others. I coach alongside two other coaches, and the plans serve all of us.</p>
+        <p class="note">This one is for the team’s families, so it isn’t linked here.</p>
+      </div></div>
+    </section>
+    <section class="work" id="hp-book-club" data-scene="hp" data-mood="night" data-shot="./assets/shots/hp-book-club.webp" aria-labelledby="t-hp">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">12 of 17</p>
+        <h2 id="t-hp" tabindex="-1">HP Book Club</h2>
+        <p class="line">Seven books, chapter by chapter, with something to do after each one.</p>
+        <dl><div><dt>Kind</dt><dd>Reading companion</dd></div><div><dt>Started</dt><dd>September 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>The club’s discussion guides, chapter notes and games were buried in slide decks and documents. Finding tonight’s questions took longer than answering the first one.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>A reading companion and discussion guide for all seven books.</li><li>Quizzes, a puzzle room and a halfway quest rebuilt from an old slide deck.</li><li>Four color themes, a colorblind mode and a separate desktop layout.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">Harry Potter belongs to J.K. Rowling and her publishers. This is a private fan project with no connection to them.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/hp-book-club/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/hp-book-club">Read the code</a></p><p class="note">Opens to a passcode screen.</p>
+      </div></div>
+    </section>
+    <section class="work" id="manhood-journey-working-title" data-scene="manhood" data-mood="night" data-shot="./assets/shots/manhood-journey-working-title.webp" aria-labelledby="t-manhood">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">13 of 17</p>
+        <h2 id="t-manhood" tabindex="-1">Manhood Journey</h2>
+        <p class="line">One marked year at a time, from twelve to eighteen.</p>
+        <dl><div><dt>Kind</dt><dd>Guide for fathers and sons</dd></div><div><dt>Started</dt><dd>October 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>A boy doesn’t become a man by accident. Plenty of fathers mean to mark the years and never find a plan that holds together, or one they can carry into the woods with no signal.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>Seven years, one experience each, with the father going first in every conversation.</li><li>A place to write a blessing ahead of time and say it out loud.</li><li>Ages fifteen and sixteen are written. Seventeen is a draft, and the rest are outlines.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">Age seventeen draws on Jon Tyson’s work on raising sons. The design system carried over from HP Book Club.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/manhood-journey-working-title/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/manhood-journey-working-title">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="wc27" data-scene="workcrew" data-mood="night" data-shot="./assets/shots/wc27.webp" aria-labelledby="t-workcrew">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">14 of 17</p>
+        <h2 id="t-workcrew" tabindex="-1">WorkCrew 2027</h2>
+        <p class="line">Ten sessions, daily preparation and a prayer list for the men who serve a weekend.</p>
+        <dl><div><dt>Kind</dt><dd>Crew companion</dd></div><div><dt>Started</dt><dd>December 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>The crew had hours of recorded sessions and no good way to prepare from them. Schedules, briefings, prayer and task lists each came through a different channel.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>Each of the ten sessions in brief, with a player that follows along in the transcript.</li><li>Weekend timeline, daily preparation, prayer list and self-assigned crew tasks.</li><li>Seven color themes, each named for a moment in a session. The Tow Rope, from Session 5, is the one this page wears.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">The sessions belong to the men who taught them. The app condenses their words and plays their recordings.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/wc27/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/wc27">Read the code</a></p><p class="note">Opens to a passcode screen.</p>
+      </div></div>
+    </section>
+    <section class="work" id="ultimate-todo-list" data-scene="todo" data-mood="dawn" data-shot="./assets/shots/ultimate-todo-list.webp" aria-labelledby="t-todo">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">15 of 17</p>
+        <h2 id="t-todo" tabindex="-1">Ultimate To-Do List</h2>
+        <p class="line">A paper habit, rebuilt so it can count and remind.</p>
+        <dl><div><dt>Kind</dt><dd>Work organizer</dd></div><div><dt>Started</dt><dd>December 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>I worked from a paper list sorted by call, quote, email and text. Paper couldn’t tell me what was overdue, add up a month of premium, or be in two places at once.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>The same paper categories, with follow-up dates and a log on every item.</li><li>A lead pipeline that carries through to policies, premium and where leads came from.</li><li>Sync between devices that merges edits, so neither one loses work.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">Sync runs on a private GitHub repository, so the data never sits in the public code.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/ultimate-todo-list/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/ultimate-todo-list">Read the code</a></p><p class="note">Opens to a passcode screen.</p>
+      </div></div>
+    </section>
+    <section class="work" id="gospel-harmony" data-scene="harmony" data-mood="dawn" data-shot="./assets/shots/gospel-harmony.webp" aria-labelledby="t-harmony">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">16 of 17</p>
+        <h2 id="t-harmony" tabindex="-1">Gospel Harmony</h2>
+        <p class="line">Matthew, Mark, Luke and John, woven into one story you can take apart again.</p>
+        <dl><div><dt>Kind</dt><dd>Interactive harmony</dd></div><div><dt>Started</dt><dd>December 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>Reading four accounts of one event means holding four places in one Bible. A blended version is easier to read, but it hides who said what.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>Ten stories and 274 events, woven together with a color for each Gospel.</li><li>A side-by-side view that marks the words only one account uses.</li><li>Maps and deep dives on people and places, checked by scripts that account for every verse.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">Event divisions follow A. T. Robertson, checked against Aland’s Synopsis. Text is the public-domain Berean Standard Bible. Photographs are from Wikimedia Commons.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/gospel-harmony/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/gospel-harmony">Read the code</a></p>
+      </div></div>
+    </section>
+    <section class="work" id="map-tap-stats" data-scene="cup" data-mood="morning" data-shot="./assets/shots/map-tap-stats.webp" aria-labelledby="t-cup">
+      <div class="stop stop-plate"><header class="plate">
+        <p class="kicker">17 of 17</p>
+        <h2 id="t-cup" tabindex="-1">Tap That Map World Cup</h2>
+        <p class="line">Six months of a daily game among friends, finally settled.</p>
+        <dl><div><dt>Kind</dt><dd>Season stats page</dd></div><div><dt>Started</dt><dd>December 2026</dd></div></dl>
+      </header></div>
+      <div class="stop stop-why"><div class="card">
+        <h3>Why it needed to exist</h3>
+        <p>Seven of us posted MapTap scores in a group chat every day from June to December. Everyone had a theory about who was winning, and the proof was buried in the thread.</p>
+      </div></div>
+      <div class="stop stop-built"><div class="card">
+        <h3>What I built</h3>
+        <ul><li>Standings, head-to-head records, streaks and monthly cups from 716 posted scores.</li><li>A race chart that shows who led on any day of the season.</li><li>Written rules on what counts, so the argument can end.</li></ul>
+        <h3 class="minor">What came from others</h3>
+        <p class="others">MapTap is someone else’s game, and the scores belong to the seven who played. Claude committed the code from my direction.</p>
+        <p class="links"><a class="btn btn-metal" href="https://joe-ray-sites.github.io/map-tap-stats/">Open it</a><a class="btn" href="https://github.com/joe-ray-sites/map-tap-stats">Read the code</a></p>
+      </div></div>
+    </section>
+
+    <section class="end" id="end" data-scene="coil" data-mood="morning" aria-labelledby="t-end">
+      <div class="stop"><div class="plate">
+        <h2 id="t-end" tabindex="-1">The end of the rope, for now</h2>
+        <p class="line">Every piece here is live, and every line of it is public.</p>
+        <dl>
+          <div><dt>My part</dt><dd>The idea, the brief, the content, the design direction and the final call on each one.</dd></div>
+          <div><dt>Claude Code’s part</dt><dd>Writing code with me. The commit history credits it throughout.</dd></div>
+        </dl>
+        <p class="links"><a class="btn btn-metal" href="https://github.com/joe-ray-sites">See it all on GitHub</a><a class="btn" href="#top">Back to the start</a></p>
+      </div></div>
+    </section>
+</main>
+</body>
+</html>

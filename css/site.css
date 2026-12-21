@@ -1,0 +1,132 @@
+/* Joe Ray Sites. Palette, type and plates come from "The Tow Rope", the Session 5 theme in WorkCrew 2027.
+   Phone rules first; wide screens are added at the end. */
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Code Pro"; src: url("../fonts/source-code-pro-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+:root {
+  --gun: #25383E; --gun-2: #405153; --rust: #A24929; --brown: #635742; --moss: #968D64; --ash: #B9C1AA;
+  --pale: #CDD3C2; --cream: #F8F1DF; --cream-muted: #C6C7BC; --surface: #F3F4EE; --hair: #C9CEBB; --ink: #1B1710; --muted: #4F5347;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Source Code Pro", ui-monospace, Menlo, monospace;
+  --bar: calc(56px + env(safe-area-inset-top, 0px));
+  --gut: max(14px, env(safe-area-inset-left, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--gun); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.55 var(--sans); color: var(--ink); overflow-x: clip; background: var(--gun); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--serif); text-wrap: balance; outline: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; border-radius: 6px; }
+
+/* The world sits behind everything and never scrolls. lvh keeps it still while a phone's toolbar slides away. */
+#world { position: fixed; inset: 0 0 auto 0; width: 100%; height: 100vh; height: 100lvh; display: block; opacity: 0; transition: opacity .9s ease; }
+.ready #world { opacity: 1; }
+main { position: relative; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; }
+.plate, .card, .hero-text { -webkit-user-select: text; user-select: text; }
+
+/* ── Header: the app's chrome bar, with the rope paying out along its edge ── */
+.bar { position: fixed; z-index: 20; inset: 0 0 auto 0; height: var(--bar); padding: env(safe-area-inset-top, 0px) var(--gut) 0; display: flex; align-items: center; justify-content: space-between; background: var(--gun); color: var(--cream); }
+.brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font: 600 18px/1 var(--serif); white-space: nowrap; }
+.brand b { font-weight: 400; color: var(--pale); }
+.mark { width: 34px; height: 34px; color: var(--ash); }
+.bar-btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--gun-2); border-radius: 30px; background: transparent; color: var(--cream); font: 600 15px/1 var(--sans); cursor: pointer; white-space: nowrap; }
+#progress { position: absolute; left: 0; right: 0; bottom: -4px; height: 8px; overflow: hidden; pointer-events: none; }
+#progress i { position: absolute; inset: 0; transform: translateX(calc((var(--at, 0) - 1) * 100%)); border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.28), transparent 45%, rgba(0,0,0,.38)), repeating-linear-gradient(118deg, #D9CDAE 0 7px, #B9A986 7px 10px, #5E5038 10px 12px); }
+
+/* ── Opening ── */
+.hero { min-height: 135vh; min-height: 135svh; }
+.hero-text { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--bar) calc(var(--gut) + 6px) calc(30px + env(safe-area-inset-bottom, 0px)); color: var(--cream);
+  position: relative; }
+.hero { position: relative; }
+.hero::before { content: ""; position: absolute; inset: 0; /* measured up from the text, so the shade always sits behind it */ background: linear-gradient(180deg, transparent calc(100vh - 370px), rgba(37,56,62,.8) calc(100vh - 290px), rgba(37,56,62,.96) calc(100vh - 215px), rgba(37,56,62,.92) 100vh, rgba(37,56,62,.35) calc(100vh + 18vh), transparent); background: linear-gradient(180deg, transparent calc(100svh - 370px), rgba(37,56,62,.8) calc(100svh - 290px), rgba(37,56,62,.96) calc(100svh - 215px), rgba(37,56,62,.92) 100svh, rgba(37,56,62,.35) calc(100svh + 18vh), transparent); }
+h1 { font-size: clamp(46px, 14.5vw, 72px); line-height: 1; font-weight: 700; letter-spacing: -.015em; }
+.lead { margin-top: 14px; font-size: 18px; line-height: 1.45; max-width: 40ch; text-wrap: pretty; }
+.lead span { white-space: nowrap; }
+
+/* ── Each work: plate, why, built. Same three stops every time ── */
+.stop { display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; padding: 0 var(--gut) calc(18px + env(safe-area-inset-bottom, 0px)); }
+.stop-why { min-height: 92vh; min-height: 92svh; }
+.stop-built { min-height: 104vh; min-height: 104svh; }
+.plate, .card { width: 100%; max-width: 520px; margin-inline: auto; border-radius: 20px; box-shadow: 0 1px 2px rgba(27,23,16,.18), 0 10px 30px rgba(27,23,16,.22); }
+.plate { background: var(--gun); color: var(--cream); padding: 20px 22px 20px; border: 1px solid var(--gun-2); }
+.kicker { font: 500 14px/1.3 var(--mono); color: var(--pale); margin-bottom: 6px; }
+.plate h2 { font-size: clamp(30px, 8.6vw, 42px); line-height: 1.06; font-weight: 600; letter-spacing: -.008em; }
+.line { margin-top: 8px; line-height: 1.45; color: var(--cream); }
+.plate dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ash); }
+dt { font: 500 14px/1.3 var(--mono); color: var(--pale); }
+dd { font-size: 16px; line-height: 1.4; margin-top: 2px; }
+.card { background: var(--surface); padding: 20px 22px 22px; }
+.card h3 { font: 600 23px/1.2 var(--serif); color: var(--gun); margin-bottom: 8px; }
+.card h3.minor { font-size: 18px; margin: 16px 0 4px; padding-top: 14px; border-top: 1px solid var(--hair); }
+.card ul { list-style: none; display: grid; gap: 8px; }
+.card li { position: relative; padding-left: 20px; line-height: 1.45; }
+.card li::before { content: ""; position: absolute; left: 1px; top: .46em; width: 9px; height: 9px; border-radius: 50%; border: 2.5px solid var(--rust); }
+.others { font-size: 16px; line-height: 1.45; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border-radius: 30px; border: 1px solid currentColor; font: 600 16px/1.1 var(--sans); text-decoration: none; }
+.card .btn { color: var(--gun); }
+.btn-metal { background: var(--ash); border-color: var(--ash); color: var(--gun); }
+.card .btn-metal { background: var(--gun); border-color: var(--gun); color: var(--cream); }
+.note { margin-top: 12px; font-size: 15px; color: var(--muted); }
+
+/* ── Index ── */
+#index { width: min(100% - 20px, 860px); max-width: none; max-height: calc(100dvh - 20px); padding: 0; border: 0; border-radius: 20px; background: var(--gun); color: var(--cream); overflow: auto; overscroll-behavior: contain; }
+#index::backdrop { background: rgba(16,25,28,.66); }
+.index-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 12px 22px; background: var(--gun); border-bottom: 1px solid var(--gun-2); }
+.index-head h2 { font-size: 24px; font-weight: 600; }
+#index ol { list-style: none; padding: 6px 12px 16px; }
+#index li a { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; min-height: 48px; padding: 11px 10px; border-radius: 10px; text-decoration: none; }
+#index li span { font: 600 18px/1.25 var(--serif); }
+#index li small { font-size: 15px; line-height: 1.3; color: var(--cream-muted); text-align: right; }
+#index a[aria-current] { background: var(--gun-2); }
+#index a[aria-current] small { color: var(--cream); }
+
+/* A short cover for long jumps, so the camera doesn't race past everything */
+#veil { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--gun); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+#veil.on { opacity: 1; }
+#veil .mark { width: 96px; height: 96px; }
+
+@media (hover: hover) {
+  .btn, .bar-btn, #index li a { transition: background-color .15s, color .15s; }
+  .bar-btn:hover, #index li a:hover { background: var(--gun-2); }
+  .btn-metal:hover { background: var(--cream); border-color: var(--cream); }
+  .card .btn-metal:hover { background: var(--rust); border-color: var(--rust); }
+  .card .btn:not(.btn-metal):hover { background: var(--pale); }
+  .plate .btn:not(.btn-metal):hover { background: var(--gun-2); }
+  main { cursor: grab; } main:active { cursor: grabbing; } .plate, .card, .hero-text { cursor: auto; }
+}
+
+/* ── Wide screens: words on the left, the piece on the right ── */
+@media (min-aspect-ratio: 9/10) {
+  :root { --gut: clamp(20px, 5vw, 88px); }
+  .stop { align-items: center; padding-block: calc(var(--bar) + 16px) 20px; }
+  .plate, .card { width: min(38vw, 480px); margin-inline: 0; }
+  .plate { padding: 30px 32px 30px; } .card { padding: 28px 32px 30px; }
+  .plate h2 { font-size: clamp(34px, 3.7vw, 54px); }
+  .card h3 { font-size: 27px; } .card h3.minor { font-size: 19px; }
+  .hero-text { padding: var(--bar) var(--gut) 40px; justify-content: center; }
+  .hero::before { background: linear-gradient(90deg, rgba(37,56,62,.95) 0%, rgba(37,56,62,.84) 24%, rgba(37,56,62,.5) 40%, rgba(37,56,62,.16) 53%, rgba(37,56,62,0) 64%); -webkit-mask: linear-gradient(#000 58%, rgba(0,0,0,.4) 78%, transparent); mask: linear-gradient(#000 58%, rgba(0,0,0,.4) 78%, transparent); }
+  h1 { font-size: clamp(56px, 7.4vw, 118px); max-width: 5.2em; }
+  .lead { font-size: 20px; max-width: 36ch; }
+  #index ol { columns: 2; column-gap: 12px; padding: 12px 16px 20px; } #index li { break-inside: avoid; }
+  #index li a { display: block; } #index li small { display: block; text-align: left; margin-top: 2px; }
+}
+/* Short wide windows (a phone on its side) */
+@media (min-aspect-ratio: 9/10) and (max-height: 560px) {
+  body { font-size: 15px; } .plate, .card { width: min(48vw, 460px); padding: 16px 20px; } .plate h2 { font-size: 27px; } .card h3 { font-size: 20px; }
+  .hero-text { padding-bottom: 20px; } h1 { font-size: 40px; max-width: none; } .lead { font-size: 16px; max-width: 46ch; margin-top: 8px; } .hero .links { margin-top: 12px; }
+}
+
+/* No WebGL: the words still stand on their own */
+.no-gl body { background: var(--gun) url("../assets/camo.webp") center / 640px fixed; }
+.no-gl #world { display: none; }
+.no-gl .stop, .no-gl .hero, .no-gl .hero-text { min-height: 0; padding-block: 10px; }
+.no-gl .hero-text { padding-top: calc(var(--bar) + 60px); background: var(--gun); } .no-gl .hero::before { display: none; }
+.no-gl .work, .no-gl .end { padding-block: 26px; }
+
+@media (prefers-reduced-motion: reduce) { #world, #veil { transition: none; } }
