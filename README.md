@@ -1,6 +1,6 @@
 # Joe Ray Sites
 
-A single-page, scroll-driven portfolio of the public work in joe-ray-sites. Seventeen pieces hang on one tow rope, in the order they were started. Each has the same three stops: what it is, why it needed to exist (the piece comes apart), and what was built (it goes back together).
+A single-page, scroll-driven portfolio of the public work in joe-ray-sites. Eighteen pieces hang on one tow rope, in the order they were started. Each has the same three stops: what it is, why it needed to exist (the piece comes apart), and what was built (it goes back together).
 
 Static files, no build step. It uses ES modules, so serve it rather than opening the file:
 
@@ -23,7 +23,7 @@ The palette, type and plates come from **The Tow Rope**, the Session 5 theme in 
 
 ## Add a piece
 
-1. Copy a `<section class="work">` in `index.html`, and add a line to the index list. Update the counts ("1 of 17").
+1. Copy a `<section class="work">` in `index.html`, and add a line to the index list. Update the counts ("1 of 18").
 2. Add `js/works/<name>.js`. It gets a `Stage`; use `st.add()` for things that stay put and `st.part()` for things that come apart. Return `{ top, tick(t, whole, poke, azimuth) }`.
 3. Put a 468 × 1013 screenshot in `assets/shots/`.
 

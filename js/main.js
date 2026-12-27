@@ -1,4 +1,4 @@
-// main.js: one rope, eighteen moorings. The scroll position tows the camera from piece to piece.
+// main.js: one rope, twenty moorings. The scroll position tows the camera from piece to piece.
 import * as THREE from 'three';
 import { TOW, Stage, mat, mesh, cyl, ring, rbox, group, at, image, rope, curve, clamp, mix, ease, span, SERIF, SANS, MONO } from './kit.js';
 import { letters } from './letters.js';
@@ -8,7 +8,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const secs = $$('[data-scene]').map((el) => ({ el, id: el.dataset.scene, mood: el.dataset.mood, shot: el.dataset.shot, why: $('.stop-why .card', el), built: $('.stop-built .card', el), plate: $('.stop-plate .plate', el), name: $('.stop-plate h2', el)?.textContent }));
 const N = secs.length;
 
-// ── Light through the day: seventeen pieces, morning to night to morning ──
+// ── Light through the day: eighteen pieces, morning to night to morning ──
 const MOOD = {
   morning: { top: '#93A8A6', hor: '#E6E8DC', sun: '#FFF1D6', si: 2.7, env: 0.62, land: '#FFFFFF' },
   noon:    { top: '#7F9DA0', hor: '#EEEBDC', sun: '#FFF6E4', si: 3.0, env: 0.7, land: '#FFFFFF' },
