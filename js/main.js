@@ -1,4 +1,4 @@
-// main.js: one rope, twenty moorings. The scroll position tows the camera from piece to piece.
+// main.js: one rope, twenty-four moorings. The scroll position tows the camera from piece to piece.
 import * as THREE from 'three';
 import { TOW, Stage, mat, mesh, cyl, ring, rbox, group, at, image, rope, curve, clamp, mix, ease, span, SERIF, SANS, MONO } from './kit.js';
 import { letters } from './letters.js';
@@ -8,7 +8,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const secs = $$('[data-scene]').map((el) => ({ el, id: el.dataset.scene, mood: el.dataset.mood, shot: el.dataset.shot, why: $('.stop-why .card', el), built: $('.stop-built .card', el), plate: $('.stop-plate .plate', el), name: $('.stop-plate h2', el)?.textContent }));
 const N = secs.length;
 
-// ── Light through the day: eighteen pieces, morning to night to morning ──
+// ── Light through the day: twenty-two pieces, morning to night to morning, then one more quick day ──
 const MOOD = {
   morning: { top: '#93A8A6', hor: '#E6E8DC', sun: '#FFF1D6', si: 2.7, env: 0.62, land: '#FFFFFF' },
   noon:    { top: '#7F9DA0', hor: '#EEEBDC', sun: '#FFF6E4', si: 3.0, env: 0.7, land: '#FFFFFF' },
@@ -119,7 +119,7 @@ async function start() {
     if (!s.abc) return;
     const hv = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), d = D * (s.act.dist ?? 1), el = s.act.el ?? 0.2, look = s.act.look ?? 1.75, az = -0.5 * (s.i % 2 ? 1 : -1) * (s.act.az ?? 1), B = s.abc.BACK;
     const deep = d + B * Math.cos(el) - 2.5 * Math.sin(el), head = $('header').offsetHeight, mid = tall ? 0.5 : 0.675, left = tall ? 0 : (s.plate.getBoundingClientRect().right + 14) / W;
-    const half = Math.min(mid - left, 1 - mid) * (tall ? 0.89 : 0.95) * 2 * hv * cam.aspect * deep;
+    const half = Math.min(mid - left, 1 - mid) * (tall ? 0.89 : 0.87) * 2 * hv * cam.aspect * deep;
     const topT = hv * (1 - (2 * (head + H * 0.022)) / H - (tall ? 2 * 0.135 : 0)), pieceT = ((s.high - look) * Math.cos(el)) / (d - (s.high - look) * Math.sin(el));
     const yAt = (tan) => (tan * deep - B * Math.sin(el)) / Math.cos(el), base = yAt(pieceT);
     s.abc.lay({ half, room: Math.max(0.6, yAt(topT) - base), base });
